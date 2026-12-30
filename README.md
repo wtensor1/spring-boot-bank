@@ -1,0 +1,12 @@
+# Spring Boot as a bank branch: the sample app
+One small money-transfer service behind the Spring Boot videos of The Stack Underflow. Spring Boot 4.2.1, Java 21, PostgreSQL 18.6. You need Docker and bash; on Windows, use Git Bash (the scripts use its `pwd -W` and `cygpath`).
+
+| Run | What it shows |
+|---|---|
+| `bash lab/lab.sh test` | All 19 tests: 200, 400, 401, 403, 404, 409, 500, and no lost money |
+| `bash video3/lost-update.sh build` | Ten transfers at once. Without a lock the balance ends at 99 (sometimes 98), with the lock at 90 |
+| `bash lab/lab.sh down` | Removes the database and its network |
+
+- `lab/` is the repaired app. `video3/first-version/` is the same app with the bug: the only difference is how the service reads the two accounts.
+- The lock is one way. Another is `@Version`: there the late transfer gets an error and must try again.
+- For learning only. The database password is made up on your computer and stays in `lab/.dbpw`, which git ignores.

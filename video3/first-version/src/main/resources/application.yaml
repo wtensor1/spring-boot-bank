@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/bank
+    username: ${DB_USER:postgres}       # fine for this throwaway lab; a real app gets its own user with few rights
+    password: ${DB_PASSWORD}            # no default: without the password the app must not start
+  jpa:
+    open-in-view: false                 # the clerk's desk is open only while a transaction runs
+    hibernate.ddl-auto: validate
+  security.oauth2.resourceserver.jwt:
+    public-key-location: ${PASS_OFFICE_KEY:}
+    audiences: bank                     # not checked unless you ask for it
