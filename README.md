@@ -10,6 +10,7 @@ One small money-transfer service behind the Spring Boot videos of The Stack Unde
 | `bash video4/traps.sh` | `@Transactional`: which exceptions roll back, a caught exception, a method that calls itself, flush before commit, ten busy connections |
 | `bash video5/secrets.sh build`, then `bash video5/secrets.sh all` | A vault with certificate login (HashiCorp Vault): right, strange and expired certificate, an open and a closed drawer; the password changes while the app runs; two users in turn |
 | `bash video6/denied.sh build`, then `bash video6/denied.sh all` | 401, 403 and a strange 500: the same requests twice, only the error class differs; seven bad passes, each with one thing wrong |
+| `bash video7/closing.sh build`, then `health`, `stop` or `many 10` | Health DOWN after 30 seconds while liveness and readiness say UP; a normal stop and two kills in the middle of a transfer, before and after the commit; the normal stop 40 times |
 | `bash lab/lab.sh down` | Removes the database and its network |
 
 - `lab/` is the repaired app. `video3/first-version/` is the same app with the bug: the only difference is how the service reads the two accounts.
