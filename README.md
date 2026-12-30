@@ -4,6 +4,8 @@ One small money-transfer service behind the Spring Boot videos of The Stack Unde
 | Run | What it shows |
 |---|---|
 | `bash lab/lab.sh test` | All 19 tests: 200, 400, 401, 403, 404, 409, 500, and no lost money |
+| `bash video1/startup.sh build` | The start: wrong and missing password give the same error, a check before the start, started is not ready |
+| `bash video2/beans.sh` | Beans: with `@Service`, without it, and with `new` in a `@Bean` method; what is behind the repository interface |
 | `bash video3/lost-update.sh build` | Ten transfers at once. Without a lock the balance ends at 99 (sometimes 98), with the lock at 90 |
 | `bash lab/lab.sh down` | Removes the database and its network |
 
