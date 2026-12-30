@@ -1,0 +1,16 @@
+# Only for video 5: the app proves who it is with a certificate, and gets the database login from the vault. No password stands here.
+spring:
+  config.import: vault://secret/${DRAWER:bank}
+  cloud.vault:
+    uri: https://vault:8300
+    authentication: CERT                      # show a certificate while the TLS connection is made
+    fail-fast: true                           # no secret, no start
+    ssl:
+      key-store: file:/id/app.p12             # private key and certificate of this app
+      key-store-type: PKCS12
+      key-store-password: ${ID_FILE_PASSWORD}
+      trust-store: file:/id/office.pem        # who signed the vault's own certificate
+      trust-store-type: PEM
+  datasource:
+    username: ${db-user}
+    password: ${db-password}

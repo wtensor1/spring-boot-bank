@@ -7,6 +7,9 @@ One small money-transfer service behind the Spring Boot videos of The Stack Unde
 | `bash video1/startup.sh build` | The start: wrong and missing password give the same error, a check before the start, started is not ready |
 | `bash video2/beans.sh` | Beans: with `@Service`, without it, and with `new` in a `@Bean` method; what is behind the repository interface |
 | `bash video3/lost-update.sh build` | Ten transfers at once. Without a lock the balance ends at 99 (sometimes 98), with the lock at 90 |
+| `bash video4/traps.sh` | `@Transactional`: which exceptions roll back, a caught exception, a method that calls itself, flush before commit, ten busy connections |
+| `bash video5/secrets.sh build`, then `bash video5/secrets.sh all` | A vault with certificate login (HashiCorp Vault): right, strange and expired certificate, an open and a closed drawer; the password changes while the app runs; two users in turn |
+| `bash video6/denied.sh build`, then `bash video6/denied.sh all` | 401, 403 and a strange 500: the same requests twice, only the error class differs; seven bad passes, each with one thing wrong |
 | `bash lab/lab.sh down` | Removes the database and its network |
 
 - `lab/` is the repaired app. `video3/first-version/` is the same app with the bug: the only difference is how the service reads the two accounts.

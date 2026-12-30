@@ -1,0 +1,43 @@
+# 2026-12-30, Spring Boot 4.2.1, Java 21, PostgreSQL 18.6
+## the desk that catches only what it knows
+no pass: GET /report                         401  Bearer 
+Maya: GET /report                            403  Bearer error="insufficient_scope" error_description="The request requires higher privileges than provided by the access token." 
+Ana, manager: GET /report                    200  
+changed: GET /report                         401  Bearer error="invalid_token" error_description="An error occurred while attempting to decode the Jwt: Signed JWT rejected: Invalid signature" 
+unsigned: GET /report                        401  Bearer error="invalid_token" error_description="Unsupported algorithm of none" 
+stranger: GET /report                        401  Bearer error="invalid_token" error_description="An error occurred while attempting to decode the Jwt: Signed JWT rejected: Invalid signature" 
+other-issuer: GET /report                    401  Bearer error="invalid_token" error_description="An error occurred while attempting to decode the Jwt: The iss claim is not valid" 
+other-app: GET /report                       401  Bearer error="invalid_token" error_description="An error occurred while attempting to decode the Jwt: The aud claim is not valid" 
+ended: GET /report                           401  Bearer error="invalid_token" error_description="An error occurred while attempting to decode the Jwt: Jwt expired at 2026-12-30T16:29:08Z" 
+too-early: GET /report                       401  Bearer error="invalid_token" error_description="An error occurred while attempting to decode the Jwt: Jwt used before 2026-12-30T18:29:08Z" 
+read only: POST /transfers                   403  Bearer error="insufficient_scope" error_description="The request requires higher privileges than provided by the access token." 
+Leo, from Maya's account: POST /transfers    403  Bearer error="insufficient_scope" error_description="The request requires higher privileges than provided by the access token." 
+no pass: GET /transferz                      401  Bearer 
+Maya: GET /transferz                         404  
+a real bug: GET /oops                        500  
+money before: A1 100.00, B2 20.00 | after all the refused requests: A1 100.00, B2 20.00
+the report method ran: 1 time(s), Ana asked once
+a good transfer (Maya): 200
+money after it: A1 95.00, B2 25.00
+caught by the desk: 
+## the desk that catches everything (the only change)
+no pass: GET /report                         401  Bearer 
+Maya: GET /report                            500  
+Ana, manager: GET /report                    200  
+changed: GET /report                         401  Bearer error="invalid_token" error_description="An error occurred while attempting to decode the Jwt: Signed JWT rejected: Invalid signature" 
+unsigned: GET /report                        401  Bearer error="invalid_token" error_description="Unsupported algorithm of none" 
+stranger: GET /report                        401  Bearer error="invalid_token" error_description="An error occurred while attempting to decode the Jwt: Signed JWT rejected: Invalid signature" 
+other-issuer: GET /report                    401  Bearer error="invalid_token" error_description="An error occurred while attempting to decode the Jwt: The iss claim is not valid" 
+other-app: GET /report                       401  Bearer error="invalid_token" error_description="An error occurred while attempting to decode the Jwt: The aud claim is not valid" 
+ended: GET /report                           401  Bearer error="invalid_token" error_description="An error occurred while attempting to decode the Jwt: Jwt expired at 2026-12-30T16:29:08Z" 
+too-early: GET /report                       401  Bearer error="invalid_token" error_description="An error occurred while attempting to decode the Jwt: Jwt used before 2026-12-30T18:29:08Z" 
+read only: POST /transfers                   403  Bearer error="insufficient_scope" error_description="The request requires higher privileges than provided by the access token." 
+Leo, from Maya's account: POST /transfers    500  
+no pass: GET /transferz                      401  Bearer 
+Maya: GET /transferz                         500  
+a real bug: GET /oops                        500  
+money before: A1 100.00, B2 20.00 | after all the refused requests: A1 100.00, B2 20.00
+the report method ran: 1 time(s), Ana asked once
+a good transfer (Maya): 200
+money after it: A1 95.00, B2 25.00
+caught by the desk: 1 java.lang.IllegalStateException 1 org.springframework.security.access.AccessDeniedException 1 org.springframework.security.authorization.AuthorizationDeniedException 1 org.springframework.web.servlet.resource.NoResourceFoundException

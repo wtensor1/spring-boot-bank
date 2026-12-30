@@ -1,0 +1,5 @@
+# Only for video 6: a pass office with a published key list, as most real ones have. Every line is one check of the pass.
+spring.security.oauth2.resourceserver.jwt:
+  jwk-set-uri: http://office/keys.json          # the public keys: is the signature right?
+  issuer-uri: https://office.bank.example       # who made the pass?
+  audiences: bank                               # which app is it for?
